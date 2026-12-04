@@ -1,0 +1,37 @@
+# Dependencies to run the notebooks, plus the dev tools behind `make verify`. No package is built.
+[project]
+name = "music-mental-health-and-emotion"
+version = "0.0.0"
+description = "EDA notebooks relating music taste, mental health and song emotion"
+requires-python = ">=3.13"
+dependencies = [
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "python-dotenv",
+  "requests",
+  "seaborn",
+]
+
+[dependency-groups]
+dev = [
+  "ipykernel",
+  "pyright",
+  "pytest",
+  "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff.lint.per-file-ignores]
+# The Spotify crawl logs a failed batch and moves on rather than aborting a long run.
+"notebooks/results.ipynb" = ["BLE001"]
+
+[tool.pyright]
+# Pyright's CLI can't read .ipynb, so this covers the Python modules only (the notebooks are linted by ruff).
+include = ["tests"]
+typeCheckingMode = "strict"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

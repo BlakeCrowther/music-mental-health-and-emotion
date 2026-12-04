@@ -1,5 +1,29 @@
 # music-mental-health-and-emotion
 
+EDA notebooks relating music taste, mental health and song emotion. No Python modules: the analysis lives in `notebooks/`, the datasets in `data/` as zips.
+
+## Commands
+
+uv manages Python (version in `.python-version`) and deps (`pyproject.toml`, `uv.lock`).
+
+| Command | Does |
+|---|---|
+| `make bootstrap` | `uv sync`, then unzip `data/*.zip` into `data/` (the CSVs the notebooks read; gitignored) |
+| `make lint` | `ruff check` + `ruff format --check` over notebooks and tests, then `tools/check-doc-frontmatter` |
+| `make format` | Ruff autofixes + `ruff format` |
+| `make typecheck` | Pyright strict over `tests/` (Pyright's CLI can't read `.ipynb`) |
+| `make test` | pytest: every `../data/<name>` a notebook reads is committed as `data/<name>.zip` |
+| `make verify` | lint + typecheck + test; CI (`.github/workflows/ci.yml`) runs it on every PR |
+
+No `dev` target: there is no app. Run notebooks on the `.venv` kernel from `notebooks/` (they read `../data/`).
+
+## Notebooks
+
+- Outputs stay committed: the charts are the results the README links to, so this repo skips the `nbstripout` standard. Don't strip them.
+- Ruff formats only cell source, never outputs, so notebooks are in lint scope.
+- `results.ipynb` calls the Spotify API with `SPOTIPY_CLIENT_ID` and `SPOTIPY_CLIENT_SECRET` from a gitignored `.env`.
+- Add a dataset as `data/<name>.zip`; raw CSVs stay gitignored.
+
 <!-- dev-home:standards:start -->
 <!-- Managed by dev-home sync-standards.sh. Edit repo-rules.md in dev-home, not here. -->
 
