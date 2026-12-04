@@ -25,13 +25,9 @@ dev = [
 package = false
 
 [tool.ruff.lint.per-file-ignores]
-# The Spotify crawl logs a failed batch and moves on rather than aborting a long run.
+# Legacy one-off Spotify crawl: its catch-all except is kept as written.
 "notebooks/results.ipynb" = ["BLE001"]
 
 [tool.pyright]
-# Pyright's CLI can't read .ipynb, so this covers the Python modules only (the notebooks are linted by ruff).
-include = ["tests"]
+# Pyright's CLI can't read .ipynb: this covers .py files only (ruff lints the notebooks).
 typeCheckingMode = "strict"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]

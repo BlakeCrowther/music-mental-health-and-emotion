@@ -4,7 +4,6 @@ node_modules/
 data/*
 !data/*.zip
 
-# Spotify API credentials read by notebooks/results.ipynb
 .env
 .venv/
 __pycache__/

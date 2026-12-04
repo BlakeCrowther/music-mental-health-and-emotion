@@ -7,7 +7,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_READ = re.compile(r"""['"]\.\./data/([^'"]+)['"]""")
+# A literal '../data/<name>' string; a read of the zip itself maps to its CSV name.
+DATA_READ = re.compile(r"""['"]\.\./data/([^'"]+?)(?:\.zip)?['"]""")
 
 
 def datasets_read_by_notebooks() -> set[str]:

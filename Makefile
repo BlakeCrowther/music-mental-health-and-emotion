@@ -1,9 +1,9 @@
 .PHONY: bootstrap lint format typecheck test verify
 
-# Installs deps and unzips data/*.zip next to the archives (the CSVs the notebooks read are gitignored).
+# -o overwrites, so an updated zip refreshes its CSV.
 bootstrap:
-	uv sync
-	unzip -nqq 'data/*.zip' -d data
+	uv sync --locked
+	unzip -oqq 'data/*.zip' -d data
 
 lint:
 	uv run ruff check .
