@@ -3,3 +3,8 @@ node_modules/
 # Only push compressed data
 data/*
 !data/*.zip
+
+.env
+.venv/
+__pycache__/
+.claude/worktrees/

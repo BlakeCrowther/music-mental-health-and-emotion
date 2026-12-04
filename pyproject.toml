@@ -1,0 +1,33 @@
+# Dependencies to run the notebooks, plus the dev tools behind `make verify`. No package is built.
+[project]
+name = "music-mental-health-and-emotion"
+version = "0.0.0"
+description = "EDA notebooks relating music taste, mental health and song emotion"
+requires-python = ">=3.13"
+dependencies = [
+  "matplotlib",
+  "numpy",
+  "pandas",
+  "python-dotenv",
+  "requests",
+  "seaborn",
+]
+
+[dependency-groups]
+dev = [
+  "ipykernel",
+  "pyright",
+  "pytest",
+  "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff.lint.per-file-ignores]
+# Legacy one-off Spotify crawl: its catch-all except is kept as written.
+"notebooks/results.ipynb" = ["BLE001"]
+
+[tool.pyright]
+# Pyright's CLI can't read .ipynb: this covers .py files only (ruff lints the notebooks).
+typeCheckingMode = "strict"
